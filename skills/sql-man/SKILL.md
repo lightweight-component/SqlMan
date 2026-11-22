@@ -1,6 +1,6 @@
 ---
 name: sql-man
-description: Maintain, review, debug, test, and document the SqlMan 2.3 Java JDBC library. Use for work involving Action, JdbcConnection, Query/Create/Update/BatchUpdate, pagination, Map/Bean write SQL, result mapping, SQL XML and inline templates, JSqlParser expression evaluation, SQL logging, database-vendor compatibility, Maven tests, or the bilingual Eleventy documentation under docs-src.
+description: Maintain, review, debug, test, and document the SqlMan 2.4 Java JDBC library. Use for work involving Action, JdbcConnection, Query/Create/Update/BatchUpdate, pagination, Map/Bean write SQL, result mapping, SQL XML and inline templates, JSqlParser expression evaluation, SQL logging, database-vendor compatibility, Maven tests, or the bilingual Eleventy documentation under docs-src.
 ---
 
 # SqlMan

@@ -12,7 +12,7 @@ layout: layouts/docs.njk
 
 # Welcome to the SqlMan Documentation
 
-SqlMan is a small Java library that removes repetitive JDBC work while keeping SQL visible. Version 2.3 uses `Action` as
+SqlMan is a small Java library that removes repetitive JDBC work while keeping SQL visible. Version 2.4 uses `Action` as
 the common entry point for queries, inserts, updates, and deletes.
 
 ```java

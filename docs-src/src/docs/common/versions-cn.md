@@ -11,7 +11,7 @@ layout: layouts/docs-cn.njk
 ---
 
 <h1>版本发布说明</h1>
-<h3>v2.3 <span class="release-date">当前版本</span></h3>
+<h3>v2.4 <span class="release-date">当前版本</span></h3>
 
 <ul>
     <li>重构 SQL XML 部分</li>

@@ -12,7 +12,7 @@ layout: layouts/docs-cn.njk
 
 # 欢迎来到 SqlMan 文档中心
 
-SqlMan 是一个小型 Java 数据库工具，用于消除重复的 JDBC 代码，同时保留清晰可见的 SQL。2.3 版本以 `Action`
+SqlMan 是一个小型 Java 数据库工具，用于消除重复的 JDBC 代码，同时保留清晰可见的 SQL。2.4 版本以 `Action`
 作为查询、插入、更新和删除的统一入口。
 
 ```java

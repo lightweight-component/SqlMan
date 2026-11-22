@@ -11,7 +11,7 @@ layout: layouts/docs.njk
 ---
 
 <h1>Release History</h1>
-<h3>v2.3 <span class="release-date">Current</span></h3>
+<h3>v2.4 <span class="release-date">Current</span></h3>
 <ul>
     <li>Refactored the SQL XML section.</li>
     <li>Replaced the Spring EL expression engine with JSqlParser expressions.</li>
