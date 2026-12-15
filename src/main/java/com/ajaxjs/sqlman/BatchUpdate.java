@@ -329,8 +329,7 @@ public class BatchUpdate extends TableModel {
     }
 
     private static void setParameter(PreparedStatement ps, int index, Object value) throws SQLException {
-        if (NullValue.NULL_DATE.equals(value) || NullValue.NULL_INT.equals(value)
-                || NullValue.NULL_LONG.equals(value) || NullValue.NULL_STRING.equals(value))
+        if (NullValue.isMarker(value))
             value = null;
         else if (value instanceof Map || value instanceof List)
             value = JsonUtil.toJson(value);

@@ -49,4 +49,8 @@ SqlMan 2.4 是一个轻量级的 JDBC 封装工具。它**不是** ORM 框架，
 </dependency>
 ```
 
-实体写入支持用 NullValue.NULL_LOCAL_DATE_TIME 将 LocalDateTime 属性显式写为 SQL NULL，约定值为 LocalDateTime.MIN。普通 null 属性仍会被省略，原始 SQL 参数应直接传入 null。
+单条 Bean 写入会跳过 Java `null` 属性。要清空列，可在写入前直接给属性赋值
+`NullValue.NULL_BIG_DECIMAL`（`BigDecimal`）或 `NullValue.NULL_BOOLEAN`（包装类型 `Boolean`）。
+这两个标记按引用识别，普通的零、`true` 和 `false` 均按原值保存。
+`NullValue.NULL_LOCAL_DATE_TIME` 仍按值比较，保留值为 `LocalDateTime.MIN`。
+原始 SQL 占位符需要直接绑定 Java `null`。

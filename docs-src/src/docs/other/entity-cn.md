@@ -125,4 +125,21 @@ UpdateResult result =
 枚举通过 `toString()` 保存；`List` 和 `Map` 属性会序列化为 JSON。可以使用 `NullValue` 常量显式写入 SQL `NULL`；普通的 null
 Bean 属性会被忽略。
 
-LocalDateTime 属性可以赋值 NullValue.NULL_LOCAL_DATE_TIME，通过 Bean/Map CRUD 显式写入 SQL NULL。约定值为 LocalDateTime.MIN，采用值相等判断。普通 Java null 属性仍会被跳过，原始 SQL 参数应直接传入 null。
+单条 Bean 写入会跳过 Java `null` 属性。要清空列，可在写入前直接给属性赋值
+`NullValue.NULL_BIG_DECIMAL`（`BigDecimal`）或 `NullValue.NULL_BOOLEAN`（包装类型 `Boolean`）。
+这两个标记按引用识别，普通的零、`true` 和 `false` 均按原值保存。
+`NullValue.NULL_LOCAL_DATE_TIME` 仍按值比较，保留值为 `LocalDateTime.MIN`。
+原始 SQL 占位符需要直接绑定 Java `null`。
+
+```java
+row.setWeight(NullValue.NULL_BIG_DECIMAL);
+row.setEnabled(NullValue.NULL_BOOLEAN);
+new Action(conn, row).update().withId();
+```
+
+示例中的 Bean 已设置主键。标记也适用于 Map 和 `BatchUpdate` 的 Bean、Map 批量插入。
+Bean 批量插入由首行的非空属性决定列，首行可用标记显式选中需要写入空值的列。
+
+请直接传入常量本身。拆箱为 `boolean`、重新构造数值或经过 JSON 往返都会丢失标记身份。
+使用 Map 时也可以直接写 `fields.put("weight", null)`。需要在业务代码中识别标记时，
+使用 `NullValue.isMarker(value)`，避免用 `equals` 将普通零或 `false` 误判为空值。

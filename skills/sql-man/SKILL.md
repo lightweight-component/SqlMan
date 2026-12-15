@@ -1,6 +1,6 @@
 ---
 name: sql-man
-description: Maintain, review, debug, test, and document the SqlMan 2.4 Java JDBC library. Use for work involving Action, JdbcConnection, Query/Create/Update/BatchUpdate, pagination, Map/Bean write SQL, result mapping, SQL XML and inline templates, JSqlParser expression evaluation, SQL logging, database-vendor compatibility, Maven tests, or the bilingual Eleventy documentation under docs-src.
+description: Use SqlMan 2.4 in Java application services and maintain, review, test and document the JDBC library. Use for work involving Action, JdbcConnection, Query/Create/Update/BatchUpdate, pagination, Map/Bean write SQL, result mapping, SQL XML and inline templates, JSqlParser expression evaluation, SQL logging, database-vendor compatibility, Maven tests, or the bilingual Eleventy documentation under docs-src.
 ---
 
 # SqlMan
@@ -65,11 +65,23 @@ Keep transaction behavior explicit:
 
 Close statements and result sets with try-with-resources. Close a connection only when the current API clearly owns it.
 
+## Application CRUD
+
+- Prefer a write-specific Bean for routine single-table inserts, primary-key updates and logical deletes.
+  Populate only permitted fields. Keep audit values server-owned and exclude joined DTO properties.
+- Use an allowlisted Map for dynamic patches or types without a compatible null marker.
+  Preserve the difference between an omitted property and an explicit request to clear a column.
+- For multi-row inserts consider BatchUpdate. For computed updates, multi-row predicates, joins and locks
+  use parameterized SQL. Preserve caller-managed transactions and required WHERE conditions.
+- Check the actual resolved JAR before using newer constants. A local 2.4 build can differ from another 2.4 artifact.
+
 ## Explicit SQL NULL
 
 Before changing entity null handling, read the Explicit SQL NULL section in
 [references/api.md](references/api.md). Bean writes skip Java null properties. NullValue markers
 are supported during entity generation, subject to property-type restrictions.
+Pass NULL_BIG_DECIMAL and NULL_BOOLEAN directly by reference. Keep Boolean boxed, and never
+use equals to identify these two markers. Bind actual Java null in raw SQL.
 
 ## Test proportionally
 

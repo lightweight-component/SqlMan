@@ -37,4 +37,8 @@ Runs on Java8+. Maven:
 </dependency>
 ```
 
-Entity writes support NullValue.NULL_LOCAL_DATE_TIME to explicitly write SQL NULL for a LocalDateTime property. The reserved marker is LocalDateTime.MIN. Ordinary null Bean properties are omitted. Raw SQL parameters should use actual null.
+Single-row Bean writes skip Java `null` properties. To clear a column, assign
+`NullValue.NULL_BIG_DECIMAL` to a `BigDecimal` or `NullValue.NULL_BOOLEAN` to a boxed `Boolean`
+immediately before writing. These two markers use reference identity, so zero, `true` and `false`
+remain ordinary values. `NullValue.NULL_LOCAL_DATE_TIME` still reserves `LocalDateTime.MIN` by value.
+Bind Java `null` directly for raw SQL placeholders.

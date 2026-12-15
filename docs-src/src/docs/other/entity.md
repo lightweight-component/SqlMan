@@ -128,4 +128,22 @@ The default ID field is `id`. This performs a physical delete.
 Enums are stored with `toString()`. `List` and `Map` property values are serialized as JSON. `NullValue` constants can
 explicitly write SQL `NULL`; ordinary null bean properties are skipped.
 
-For LocalDateTime properties, assign NullValue.NULL_LOCAL_DATE_TIME to write SQL NULL through Bean/Map CRUD. Its reserved value is LocalDateTime.MIN, compared by value. Ordinary Java null properties are skipped. Raw SQL parameters require actual null.
+Single-row Bean writes skip Java `null` properties. To clear a column, assign
+`NullValue.NULL_BIG_DECIMAL` to a `BigDecimal` or `NullValue.NULL_BOOLEAN` to a boxed `Boolean`
+immediately before writing. These two markers use reference identity, so zero, `true` and `false`
+remain ordinary values. `NullValue.NULL_LOCAL_DATE_TIME` still reserves `LocalDateTime.MIN` by value.
+Bind Java `null` directly for raw SQL placeholders.
+
+```java
+row.setWeight(NullValue.NULL_BIG_DECIMAL);
+row.setEnabled(NullValue.NULL_BOOLEAN);
+new Action(conn, row).update().withId();
+```
+
+The example assumes the Bean already has an ID. Map writes and both Bean and Map inserts in
+`BatchUpdate` also accept the markers. In a Bean batch, the first row selects the columns
+through its non-null properties. A marker in that row includes the column with SQL NULL.
+
+Pass the constants directly. Unboxing to `boolean`, reconstructing a decimal or serializing to JSON
+loses marker identity. A Map can also use `fields.put("weight", null)`. Use `NullValue.isMarker(value)`
+to recognize markers. Calling `equals` on the new constants can match ordinary zero or `false`.

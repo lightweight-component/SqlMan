@@ -10,7 +10,7 @@ import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
 import net.sf.jsqlparser.parser.CCJSqlParserUtil;
 import net.sf.jsqlparser.statement.select.*;
 
-import java.util.List;
+import java.util.Collections;
 
 /**
  * Generate the paging SQL
@@ -35,32 +35,32 @@ public class PageControl {
     String countSql;
 
     /**
-     * Generate the count SQL
+     * Generate a single total count and the ordered page for the same result set.
      */
     public void getCount() {
-        Select selectStatement = getSelectStatement();
-        PlainSelect plainSelect = selectStatement instanceof PlainSelect ? (PlainSelect) selectStatement : null;
+        Select select = getSelectStatement();
+        buildPagedSql();
 
-        if (plainSelect != null)
-            getCount(plainSelect);
+        // Only the outer sort is irrelevant to the total. Keep nested queries intact.
+        select.setOrderByElements(null);
+        PlainSelect plain = select instanceof PlainSelect ? (PlainSelect) select : null;
 
-        countSql = selectStatement.toString();
+        // Counting within each group returns multiple totals. Count the finished result
+        // instead, preserving HAVING, duplicate removal and UNION ALL multiplicity.
+        if (plain == null || plain.getGroupBy() != null || plain.getHaving() != null || plain.getDistinct() != null) {
+            countSql = "SELECT COUNT(*) FROM (" + select + ") sqlman_count";
+
+            return;
+        }
+
+        Function count = new Function();
+        count.setName("COUNT");
+        count.setParameters(new ExpressionList<>(new AllColumns()));
+        plain.setSelectItems(Collections.singletonList(new SelectItem<>(count)));
+        countSql = plain.toString();
     }
 
-    /**
-     * Generate the count SQL
-     *
-     * @param plainSelect Object in JSQLParser
-     */
-    private void getCount(PlainSelect plainSelect) {
-
-        // 设置分页语句
-//            Limit limitObj = new Limit();
-//            limitObj.setRowCount(new LongValue(limit));
-//            limitObj.setOffset(new LongValue(start));
-//            plainSelect.setLimit(limitObj);
-
-//            pageSql = selectStatement.toString();
+    private void buildPagedSql() {
         if (databaseVendor == DatabaseVendor.MYSQL || databaseVendor == DatabaseVendor.MARIADB || databaseVendor == DatabaseVendor.H2)
             pagedSql = sql + " LIMIT " + start + ", " + limit;
         else if (databaseVendor == DatabaseVendor.POSTGRESQL || databaseVendor == DatabaseVendor.SQLLITE || databaseVendor == DatabaseVendor.HSQLDB)
@@ -69,22 +69,6 @@ public class PageControl {
             pagedSql = sql + " OFFSET " + start + " ROWS FETCH NEXT " + limit + " ROWS ONLY";
         else
             throw new UnsupportedOperationException("TODO: add db vendor");
-
-        // 移除 排序 语句
-        if (sql.toUpperCase().contains("ORDER BY")) {
-            List<OrderByElement> orderBy = plainSelect.getOrderByElements();
-
-            if (orderBy != null)
-                plainSelect.setOrderByElements(null);
-        }
-
-        Function countFunc = new Function();// 创建一个 count 函数的表达式
-        countFunc.setName("COUNT");
-        countFunc.setParameters(new ExpressionList<>(new AllColumns()));
-
-        List<SelectItem<?>> selectItems = plainSelect.getSelectItems();// 替换所有的 Select Item
-        selectItems.clear();
-        selectItems.add(new SelectItem<>(countFunc));
     }
 
     private Select getSelectStatement() {

@@ -81,7 +81,7 @@ The raw-values `createBatch` overloads are deprecated and cannot safely bind the
 ## Explicit SQL NULL
 
 Verified against model/NullValue.java, entity/BeanIterator.java, entity/BaseWriteSql.java,
-entity/MapWriteSql.java and BaseAction.setParam2Ps().
+entity/MapWriteSql.java, BatchUpdate.setParameter() and BaseAction.setParam2Ps().
 
 - Bean-generated INSERT/UPDATE skips ordinary Java null properties. An omitted INSERT column can receive
   a database default. An omitted UPDATE column retains the existing value.
@@ -91,16 +91,28 @@ entity/MapWriteSql.java and BaseAction.setParam2Ps().
   Column(nullable=true) does not cause Java null properties to be included.
 - Markers must fit the property type. NULL_DATE cannot be assigned to LocalDateTime, LocalDate, or
   java.sql.Date fields. NULL_LOCAL_DATE_TIME uses LocalDateTime.MIN and supports LocalDateTime properties.
-  There are no Boolean, BigDecimal or LocalDate markers.
+  LocalDate has no marker.
+- NullValue.NULL_BIG_DECIMAL and NullValue.NULL_BOOLEAN are identity-only markers. Use them
+  directly on BigDecimal and boxed Boolean properties. Ordinary decimal zero, true and false persist.
+  Unboxing, serialization, reconstruction and arithmetic can lose the marker reference.
+  Use NullValue.isMarker(value) to test for a marker. Assign markers at the persistence boundary.
+- BatchUpdate.createBatch and createBatchMap share the same marker predicate. A marker in
+  the first Bean includes that property in the selected columns.
 - For unsupported Bean types, use an allowlisted Map containing an explicit null entry, or parameterized
   SQL. MapWriteSql includes explicit null entries.
 - Raw SQL parameter binding does not currently translate these markers. Supply actual null instead.
   For example, new Action("UPDATE firewall_blacklist SET expire_time = ? WHERE id = ?")
   .update((Object) null, id).execute(). For a single null parameter, cast it to Object so it is not a null
   varargs array.
-- Marker comparison uses equals rather than identity. The sentinel values are reserved on generated
+- Legacy String, Integer, Long, Date and LocalDateTime markers use equals. Their values are reserved on generated
   write paths. Do not assume they can also be persisted as ordinary values through those paths.
 - Preserve existing writable-column boundaries and server-owned fields when migrating entity CRUD.
 
 For a compatible String property, row.setDescription(NullValue.NULL_STRING) followed by
 new Action(row).update().withId() clears the description. For LocalDateTime properties, use NullValue.NULL_LOCAL_DATE_TIME. The reserved value is LocalDateTime.MIN. It is converted only by generated Bean/Map writes, not by raw SQL binding.
+
+```java
+row.setWeight(NullValue.NULL_BIG_DECIMAL);
+row.setEnabled(NullValue.NULL_BOOLEAN);
+new Action(conn, row).update().withId();
+```

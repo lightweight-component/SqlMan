@@ -14,6 +14,8 @@ layout: layouts/docs-cn.njk
 
 分页会先执行统计查询，再执行当前页查询。传入的原始 SQL 不应预先包含数据库专用的分页语句。
 
+对于含有 `GROUP BY`、`HAVING`、`DISTINCT` 或 `UNION` 的查询，SqlMan 在子查询外执行 `COUNT(*)`。例如，8 个商品分别关联多个规格，按商品 ID 分组后，`totalCount` 为 8。
+
 ## Start 和 Limit
 
 `start` 是从 0 开始的记录偏移量，`limit` 是每页记录数：

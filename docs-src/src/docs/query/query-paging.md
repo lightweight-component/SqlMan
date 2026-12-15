@@ -15,6 +15,8 @@ layout: layouts/docs.njk
 Pagination executes a count query followed by a query for the requested page. Start with SQL that does not already
 contain database-specific pagination syntax.
 
+For queries with `GROUP BY`, `HAVING`, `DISTINCT` or `UNION`, SqlMan wraps the query in an outer `COUNT(*)`. For example, grouping eight products by product ID yields a `totalCount` of eight regardless of how many variants each product has.
+
 ## Offset and limit
 
 `start` is a zero-based row offset and `limit` is the page size:
