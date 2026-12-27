@@ -104,4 +104,5 @@ tags:
 ```
 
 Document the current source API, including limitations that materially affect safe usage. Build with Eleventy after
-edits and scan for removed API names such as `SmallMyBatis` and `Entity2WriteSql`. Do not hand-edit generated site output.
+edits and scan for removed API names such as `SmallMyBatis` and `Entity2WriteSql`. Do not hand-edit generated site
+output.

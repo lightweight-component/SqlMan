@@ -18,7 +18,8 @@ PreparedSql prepared = sqlXml.prepareSql("statement-id", namedParams);
 new Action(conn, prepared).query().list();
 ```
 
-`Action.query/create/update` accept bind parameters. When the first supplied parameter is a Map, SQL with dynamic nodes or named placeholders follows the inline template/binding path; remaining values bind ordinary `?` placeholders.
+`Action.query/create/update` accept bind parameters. When the first supplied parameter is a Map, SQL with dynamic nodes
+or named placeholders follows the inline template/binding path; remaining values bind ordinary `?` placeholders.
 
 ## Entity writes
 
@@ -29,7 +30,9 @@ new Action(conn, bean).update().withId("id", id);
 new Action(conn, entity, tableName).update().delete();
 ```
 
-A Bean can obtain its table name from `@Table`. Entity Map writes and `createBatchMap` convert lower camel-case keys such as `tenantId` to `tenant_id` and reject keys that resolve to the same column. Explicit ID columns use database names. Check empty entities, null properties, ID exclusion, and annotation support when changing generation.
+A Bean can obtain its table name from `@Table`. Entity Map writes and `createBatchMap` convert lower camel-case keys
+such as `tenantId` to `tenant_id` and reject keys that resolve to the same column. Explicit ID columns use database
+names. Check empty entities, null properties, ID exclusion, and annotation support when changing generation.
 
 ## SQL XML and inline templates
 
@@ -42,7 +45,8 @@ RenderedSql rendered = SqlXmlDomTemplate.compile(inlineSql).render(params);
 PreparedSql inlinePrepared = ParameterBinder.prepare(rendered);
 ```
 
-`#{name}` binds data; `${name}` accepts identifiers only. XML mapper files have a `<mapper>` root and direct `<sql id="...">` children.
+`#{name}` binds data; `${name}` accepts identifiers only. XML mapper files have a `<mapper>` root and
+direct `<sql id="...">` children.
 
 ## Pagination
 
@@ -75,7 +79,8 @@ The raw-values `createBatch` overloads are deprecated and cannot safely bind the
 - Avoid changing public signatures or return semantics without strong justification.
 - Add an overload or deprecated bridge when practical.
 - Keep generic ID types truthful by performing real conversion.
-- Make exceptions actionable: include operation, property/column, source type, target type, or SQL context as appropriate.
+- Make exceptions actionable: include operation, property/column, source type, target type, or SQL context as
+  appropriate.
 - Treat Lombok-generated accessors on public models as part of observable API usage.
 
 ## Explicit SQL NULL
@@ -109,7 +114,9 @@ entity/MapWriteSql.java, BatchUpdate.setParameter() and BaseAction.setParam2Ps()
 - Preserve existing writable-column boundaries and server-owned fields when migrating entity CRUD.
 
 For a compatible String property, row.setDescription(NullValue.NULL_STRING) followed by
-new Action(row).update().withId() clears the description. For LocalDateTime properties, use NullValue.NULL_LOCAL_DATE_TIME. The reserved value is LocalDateTime.MIN. It is converted only by generated Bean/Map writes, not by raw SQL binding.
+new Action(row).update().withId() clears the description. For LocalDateTime properties, use
+NullValue.NULL_LOCAL_DATE_TIME. The reserved value is LocalDateTime.MIN. It is converted only by generated Bean/Map
+writes, not by raw SQL binding.
 
 ```java
 row.setWeight(NullValue.NULL_BIG_DECIMAL);

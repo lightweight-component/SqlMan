@@ -35,7 +35,7 @@ public class SqlInjectionAnalyzer extends TablesNamesFinder {
     private final ConstAnalyzer constAnalyzer = new ConstAnalyzer();
 
     /**
-     * Creates and initializes a SQL injection analyser.
+     * Creates and initializes an SQL injection analyzer.
      */
     public SqlInjectionAnalyzer() {
         super();

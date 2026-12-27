@@ -1,24 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="utf-8"/>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-        <title>SqlMan/查询教程</title>
-        <meta name="description" content="使用位置参数、命名 SQL 模板、Map 和 JavaBean 查询数据库。"/>
-        <meta name="keywords" content="SqlMan, document, java sql, java jdbc, java orm, jdbc tools, jdbc helper, SqlMan,查询教程,预编译参数"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="stylesheet" href="https://framework.ajaxjs.com/static/new-ui/css/common.css" />
-        <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/main.css" />
-        <link rel="icon" type="image/png" href="/asset/favicon.png"/>
-        <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
-        <script defer src="https://aj-util.ajaxjs.com/asset/js/common.js"></script>
-        <script defer src="/asset/js/docs-controls.js"></script>
-        <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/static-search.css">
-        <link rel="stylesheet" href="/asset/search.css">
-        <script defer src="https://aj-util.ajaxjs.com/asset/js/static-search.js"></script>
-        <script defer src="/asset/search.js"></script>
-         <script>
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <title>SqlMan/查询教程</title>
+    <meta name="description" content="使用位置参数、命名 SQL 模板、Map 和 JavaBean 查询数据库。"/>
+    <meta name="keywords"
+          content="SqlMan, document, java sql, java jdbc, java orm, jdbc tools, jdbc helper, SqlMan,查询教程,预编译参数"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="https://framework.ajaxjs.com/static/new-ui/css/common.css"/>
+    <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/main.css"/>
+    <link rel="icon" type="image/png" href="/asset/favicon.png"/>
+    <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css"/>
+    <script defer src="https://aj-util.ajaxjs.com/asset/js/common.js"></script>
+    <script defer src="/asset/js/docs-controls.js"></script>
+    <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/static-search.css">
+    <link rel="stylesheet" href="/asset/search.css">
+    <script defer src="https://aj-util.ajaxjs.com/asset/js/static-search.js"></script>
+    <script defer src="/asset/search.js"></script>
+    <script>
              var _hmt = _hmt || [];
              (function() {
                var hm = document.createElement("script");
@@ -26,98 +27,105 @@
                var s = document.getElementsByTagName("script")[0];
                s.parentNode.insertBefore(hm, s);
              })();
-         </script>
-    </head>
-    <body>
-        <nav>
-            <div>
-                <div class="links">
-                    <a href="/">🏠 首页</a>
-                    |
-                                                                            ⚙️ 源码：
-                    <a target="_blank" href="https://github.com/lightweight-component/SqlMan">Github</a>/<a target="_blank" href="https://gitcode.com/lightweight-component/SqlMan">Gitcode</a>
-                    
-                    |
-                    <button type="button" class="language-toggle" data-document-language-toggle data-document-language="zh"
-                            aria-label="切换至英文" title="切换至英文">EN</button>
-                    <button type="button" class="theme-toggle" data-theme-toggle
-                            aria-label="切换颜色主题" title="切换颜色主题"></button>
-                </div>
-                <h1>
-                    <img src="/asset/favicon-2x.png" style="vertical-align: middle;height: 45px;margin-bottom: 6px;"/> SqlMan
-                </h1>
-                <h3>轻量级 JDBC 助手——用户手册</h3>
-            </div>
-        </nav>
-        <div class="docs-layout">
-            <menu class="docs-navigation" aria-label="文档导航">
-                <div data-sqlman-search data-language="zh"><noscript>启用 JavaScript 后可搜索文档。</noscript></div>
-                
-                <ul>
-                    <li class="selected">
-                        <a href="/docs/cn">首页</a>
-                    </li>
-                    <li>
-                        <a href="/docs/quick-start-cn">快速开始</a>
-                    </li>
-                    <li>
-                        <a href="/docs/setup-cn">安装与配置</a>
-                    </li>
-                    <li>
-                        <a href="/learn/">互动入门</a>
-                    </li>
-                </ul>
-                <h3>数据库查询</h3>
-                <ul>
-                    <li>
-                        <a href="/docs/query/query-concept-cn">基础概念</a>
-                    </li>
-                    <li>
-                        <a href="/docs/query/query-tutorial-cn">查询教程</a>
-                    </li>
-                    <li>
-                        <a href="/docs/query/query-paging-cn">分页查询</a>
-                    </li>
-                </ul>
-                <h3>写入数据</h3>
-                <ul>
-                    <li>
-                        <a href="/docs/write/Create-Update-Delete-cn">创建/修改/删除</a>
-                    </li>
-                    <li>
-                        <a href="/docs/write/batch-cn">批量更新</a>
-                    </li>
-                </ul>
-                <h3>其他用法</h3>
-                <ul>
-                    <li>
-                        <a href="/docs/other/sql-xml-cn">SQL 写在 XML 中</a>
-                    </li>
-                    <li>
-                        <a href="/docs/other/entity-cn">“类” ORM</a>
-                    </li>
-                </ul>
-                <h3>Misc</h3>
-                <ul>
-                    <li><a href="/docs/common/versions-cn">更新历史</a></li>
-                    <li><a href="/docs/common/contact-cn">联系</a></li>
-                </ul>
-            </menu>
-            <article class="aj-text chinese">
-                <h1 id="search-查询教程">查询教程</h1>
-<h2 id="search-绑定位置参数">绑定位置参数</h2>
-<p>数据值使用 <code>?</code>，并按照占位符顺序传入参数：</p>
-<pre><code class="language-java">Map&lt;String, Object&gt; row =
+
+    </script>
+</head>
+<body>
+<nav>
+    <div>
+        <div class="links">
+            <a href="/">🏠 首页</a>
+            |
+            ⚙️ 源码：
+            <a target="_blank" href="https://github.com/lightweight-component/SqlMan">Github</a>/<a target="_blank"
+                                                                                                    href="https://gitcode.com/lightweight-component/SqlMan">Gitcode</a>
+
+            |
+            <button type="button" class="language-toggle" data-document-language-toggle data-document-language="zh"
+                    aria-label="切换至英文" title="切换至英文">EN
+            </button>
+            <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="切换颜色主题" title="切换颜色主题"></button>
+        </div>
+        <h1>
+            <img src="/asset/favicon-2x.png" style="vertical-align: middle;height: 45px;margin-bottom: 6px;"/> SqlMan
+        </h1>
+        <h3>轻量级 JDBC 助手——用户手册</h3>
+    </div>
+</nav>
+<div class="docs-layout">
+    <menu class="docs-navigation" aria-label="文档导航">
+        <div data-sqlman-search data-language="zh">
+            <noscript>启用 JavaScript 后可搜索文档。</noscript>
+        </div>
+
+        <ul>
+            <li class="selected">
+                <a href="/docs/cn">首页</a>
+            </li>
+            <li>
+                <a href="/docs/quick-start-cn">快速开始</a>
+            </li>
+            <li>
+                <a href="/docs/setup-cn">安装与配置</a>
+            </li>
+            <li>
+                <a href="/learn/">互动入门</a>
+            </li>
+        </ul>
+        <h3>数据库查询</h3>
+        <ul>
+            <li>
+                <a href="/docs/query/query-concept-cn">基础概念</a>
+            </li>
+            <li>
+                <a href="/docs/query/query-tutorial-cn">查询教程</a>
+            </li>
+            <li>
+                <a href="/docs/query/query-paging-cn">分页查询</a>
+            </li>
+        </ul>
+        <h3>写入数据</h3>
+        <ul>
+            <li>
+                <a href="/docs/write/Create-Update-Delete-cn">创建/修改/删除</a>
+            </li>
+            <li>
+                <a href="/docs/write/batch-cn">批量更新</a>
+            </li>
+        </ul>
+        <h3>其他用法</h3>
+        <ul>
+            <li>
+                <a href="/docs/other/sql-xml-cn">SQL 写在 XML 中</a>
+            </li>
+            <li>
+                <a href="/docs/other/entity-cn">“类” ORM</a>
+            </li>
+        </ul>
+        <h3>Misc</h3>
+        <ul>
+            <li><a href="/docs/common/versions-cn">更新历史</a></li>
+            <li><a href="/docs/common/contact-cn">联系</a></li>
+        </ul>
+    </menu>
+    <article class="aj-text chinese">
+        <h1 id="search-查询教程">查询教程</h1>
+        <h2 id="search-绑定位置参数">绑定位置参数</h2>
+        <p>数据值使用 <code>?</code>，并按照占位符顺序传入参数：</p>
+        <pre><code class="language-java">Map&lt;String, Object&gt; row =
         new Action(conn, &quot;SELECT * FROM shop_address WHERE id = ? AND stat = ?&quot;)
                 .query(1, 0)
                 .one();
 </code></pre>
-<p>这些值由 <code>PreparedStatement</code> 绑定，不要给 <code>?</code> 添加引号。</p>
-<h2 id="search-sql-模板参数">SQL 模板参数</h2>
-<p>如果第一个参数是 <code>Map</code>，且 SQL 中包含动态节点或命名占位符，<code>Action</code> 会先渲染内联 SQL 模板，再绑定剩余的位置参数：</p>
-<h3 id="search-命名数据参数">命名数据参数 <code>#{}</code></h3>
-<p><code>#{name}</code> 用于 Map 中的普通数据值。它会生成 JDBC <code>?</code> 占位符，参数值按其在 SQL 中的出现顺序绑定；因此可安全用于查询字符串、表单或 JSON 请求体中的字段：</p>
-<pre><code class="language-java">Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();
+        <p>这些值由 <code>PreparedStatement</code> 绑定，不要给 <code>?</code> 添加引号。</p>
+        <h2 id="search-sql-模板参数">SQL 模板参数</h2>
+        <p>如果第一个参数是 <code>Map</code>，且 SQL 中包含动态节点或命名占位符，<code>Action</code> 会先渲染内联 SQL
+            模板，再绑定剩余的位置参数：</p>
+        <h3 id="search-命名数据参数">命名数据参数 <code>#{}</code></h3>
+        <p><code>#{name}</code> 用于 Map 中的普通数据值。它会生成 JDBC <code>?</code> 占位符，参数值按其在 SQL
+            中的出现顺序绑定；因此可安全用于查询字符串、表单或 JSON 请求体中的字段：</p>
+        <pre><code class="language-java">Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();
 params.put(&quot;id&quot;, 1);
 params.put(&quot;name&quot;, &quot;Alice&quot;);
 
@@ -126,9 +134,11 @@ Map&lt;String, Object&gt; row =
                 .query(params)
                 .one();
 </code></pre>
-<p>上例执行的 JDBC SQL 等价于 <code>SELECT * FROM shop_address WHERE id = ? AND name = ?</code>。<code>#{}</code> 可用于 <code>SELECT</code>、<code>INSERT</code>、<code>UPDATE</code> 和 <code>DELETE</code> 中的值；不要给占位符手动加引号。</p>
-<h3 id="search-标识符参数">标识符参数 <code>${}</code></h3>
-<pre><code class="language-java">Map&lt;String, Object&gt; template = new HashMap&lt;&gt;();
+        <p>上例执行的 JDBC SQL 等价于 <code>SELECT * FROM shop_address WHERE id = ? AND name = ?</code>。<code>#{}</code>
+            可用于 <code>SELECT</code>、<code>INSERT</code>、<code>UPDATE</code> 和 <code>DELETE</code> 中的值；不要给占位符手动加引号。
+        </p>
+        <h3 id="search-标识符参数">标识符参数 <code>${}</code></h3>
+        <pre><code class="language-java">Map&lt;String, Object&gt; template = new HashMap&lt;&gt;();
 template.put(&quot;tableName&quot;, &quot;shop_address&quot;);
 
 Map&lt;String, Object&gt; row =
@@ -136,34 +146,37 @@ Map&lt;String, Object&gt; row =
                 .query(template, 1)
                 .one();
 </code></pre>
-<p><code>${...}</code> 仅允许 SQL 标识符，包括 <code>schema.table</code> 这样的限定名称；任意 SQL 片段会被拒绝。它不能用于普通请求值，例如 <code>WHERE id = ${id}</code> 中的 <code>id=1</code> 会被拒绝，应写为 <code>WHERE id = #{id}</code>。表名、列名、排序字段和排序方向属于 SQL 结构，不能使用 JDBC 参数绑定；即使标识符语法通过校验，也必须由服务端固定或通过白名单和授权控制。</p>
-<h2 id="search-map-的列名">Map 的列名</h2>
-<p>Map 使用 JDBC 返回的列标签。表达式应设置别名，以获得稳定的键名：</p>
-<pre><code class="language-java">Map&lt;String, Object&gt; totals =
+        <p><code>${...}</code> 仅允许 SQL 标识符，包括 <code>schema.table</code> 这样的限定名称；任意 SQL
+            片段会被拒绝。它不能用于普通请求值，例如 <code>WHERE id = ${id}</code> 中的 <code>id=1</code> 会被拒绝，应写为
+            <code>WHERE id = #{id}</code>。表名、列名、排序字段和排序方向属于 SQL 结构，不能使用 JDBC
+            参数绑定；即使标识符语法通过校验，也必须由服务端固定或通过白名单和授权控制。</p>
+        <h2 id="search-map-的列名">Map 的列名</h2>
+        <p>Map 使用 JDBC 返回的列标签。表达式应设置别名，以获得稳定的键名：</p>
+        <pre><code class="language-java">Map&lt;String, Object&gt; totals =
         new Action(conn, &quot;SELECT COUNT(*) AS total FROM shop_address&quot;)
                 .query()
                 .one();
 
 Object total = totals.get(&quot;total&quot;);
 </code></pre>
-<h2 id="search-映射-javabean">映射 JavaBean</h2>
-<p>目标类型需要无参构造方法和可写属性：</p>
-<pre><code class="language-java">Address address =
+        <h2 id="search-映射-javabean">映射 JavaBean</h2>
+        <p>目标类型需要无参构造方法和可写属性：</p>
+        <pre><code class="language-java">Address address =
         new Action(conn, &quot;SELECT id, name, create_date FROM shop_address WHERE id = ?&quot;)
                 .query(1)
                 .one(Address.class);
 </code></pre>
-<p>SqlMan 会把 <code>create_date</code> 这样的下划线列名转换为 <code>createDate</code> 属性名。</p>
+        <p>SqlMan 会把 <code>create_date</code> 这样的下划线列名转换为 <code>createDate</code> 属性名。</p>
 
-            </article>
+    </article>
 
-        </div>
-        <footer>
+</div>
+<footer>
     SqlMan, a part of <a href="https://framework.ajaxjs.com" target="_blank">AJ-Framework</a> open source. Mail:
     frank@ajaxjs.com, visit <a href="https://blog.csdn.net/zhangxin09" target="_blank">my blog(In Chinese)</a>.
-    <br />
-    <br />
-     Copyright © 2025 Frank Cheung. All rights reserved.
+    <br/>
+    <br/>
+    Copyright © 2025 Frank Cheung. All rights reserved.
     <script>
         var _hmt = _hmt || [];
         (function() {
@@ -172,7 +185,8 @@ Object total = totals.get(&quot;total&quot;);
           var s = document.getElementsByTagName("script")[0];
           s.parentNode.insertBefore(hm, s);
         })();
+
     </script>
 </footer>
-    </body>
+</body>
 </html>

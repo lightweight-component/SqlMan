@@ -1,8 +1,8 @@
 package com.ajaxjs.sqlman.model;
 
 import java.math.BigDecimal;
-import java.util.Date;
 import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * Explicit SQL NULL markers for generated Bean and Map writes.

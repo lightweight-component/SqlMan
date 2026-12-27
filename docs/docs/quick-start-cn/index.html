@@ -1,24 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="utf-8"/>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-        <title>SqlMan/快速开始</title>
-        <meta name="description" content="安装 SqlMan 2.0、连接数据库并执行第一个参数化 JDBC 查询。"/>
-        <meta name="keywords" content="SqlMan, document, java sql, java jdbc, java orm, jdbc tools, jdbc helper, SqlMan,快速开始,JDBC"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="stylesheet" href="https://framework.ajaxjs.com/static/new-ui/css/common.css" />
-        <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/main.css" />
-        <link rel="icon" type="image/png" href="/asset/favicon.png"/>
-        <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css" />
-        <script defer src="https://aj-util.ajaxjs.com/asset/js/common.js"></script>
-        <script defer src="/asset/js/docs-controls.js"></script>
-        <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/static-search.css">
-        <link rel="stylesheet" href="/asset/search.css">
-        <script defer src="https://aj-util.ajaxjs.com/asset/js/static-search.js"></script>
-        <script defer src="/asset/search.js"></script>
-         <script>
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <title>SqlMan/快速开始</title>
+    <meta name="description" content="安装 SqlMan 2.0、连接数据库并执行第一个参数化 JDBC 查询。"/>
+    <meta name="keywords"
+          content="SqlMan, document, java sql, java jdbc, java orm, jdbc tools, jdbc helper, SqlMan,快速开始,JDBC"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="https://framework.ajaxjs.com/static/new-ui/css/common.css"/>
+    <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/main.css"/>
+    <link rel="icon" type="image/png" href="/asset/favicon.png"/>
+    <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css"/>
+    <script defer src="https://aj-util.ajaxjs.com/asset/js/common.js"></script>
+    <script defer src="/asset/js/docs-controls.js"></script>
+    <link rel="stylesheet" href="https://aj-util.ajaxjs.com/asset/static-search.css">
+    <link rel="stylesheet" href="/asset/search.css">
+    <script defer src="https://aj-util.ajaxjs.com/asset/js/static-search.js"></script>
+    <script defer src="/asset/search.js"></script>
+    <script>
              var _hmt = _hmt || [];
              (function() {
                var hm = document.createElement("script");
@@ -26,96 +27,102 @@
                var s = document.getElementsByTagName("script")[0];
                s.parentNode.insertBefore(hm, s);
              })();
-         </script>
-    </head>
-    <body>
-        <nav>
-            <div>
-                <div class="links">
-                    <a href="/">🏠 首页</a>
-                    |
-                                                                            ⚙️ 源码：
-                    <a target="_blank" href="https://github.com/lightweight-component/SqlMan">Github</a>/<a target="_blank" href="https://gitcode.com/lightweight-component/SqlMan">Gitcode</a>
-                    
-                    |
-                    <button type="button" class="language-toggle" data-document-language-toggle data-document-language="zh"
-                            aria-label="切换至英文" title="切换至英文">EN</button>
-                    <button type="button" class="theme-toggle" data-theme-toggle
-                            aria-label="切换颜色主题" title="切换颜色主题"></button>
-                </div>
-                <h1>
-                    <img src="/asset/favicon-2x.png" style="vertical-align: middle;height: 45px;margin-bottom: 6px;"/> SqlMan
-                </h1>
-                <h3>轻量级 JDBC 助手——用户手册</h3>
-            </div>
-        </nav>
-        <div class="docs-layout">
-            <menu class="docs-navigation" aria-label="文档导航">
-                <div data-sqlman-search data-language="zh"><noscript>启用 JavaScript 后可搜索文档。</noscript></div>
-                
-                <ul>
-                    <li class="selected">
-                        <a href="/docs/cn">首页</a>
-                    </li>
-                    <li>
-                        <a href="/docs/quick-start-cn">快速开始</a>
-                    </li>
-                    <li>
-                        <a href="/docs/setup-cn">安装与配置</a>
-                    </li>
-                    <li>
-                        <a href="/learn/">互动入门</a>
-                    </li>
-                </ul>
-                <h3>数据库查询</h3>
-                <ul>
-                    <li>
-                        <a href="/docs/query/query-concept-cn">基础概念</a>
-                    </li>
-                    <li>
-                        <a href="/docs/query/query-tutorial-cn">查询教程</a>
-                    </li>
-                    <li>
-                        <a href="/docs/query/query-paging-cn">分页查询</a>
-                    </li>
-                </ul>
-                <h3>写入数据</h3>
-                <ul>
-                    <li>
-                        <a href="/docs/write/Create-Update-Delete-cn">创建/修改/删除</a>
-                    </li>
-                    <li>
-                        <a href="/docs/write/batch-cn">批量更新</a>
-                    </li>
-                </ul>
-                <h3>其他用法</h3>
-                <ul>
-                    <li>
-                        <a href="/docs/other/sql-xml-cn">SQL 写在 XML 中</a>
-                    </li>
-                    <li>
-                        <a href="/docs/other/entity-cn">“类” ORM</a>
-                    </li>
-                </ul>
-                <h3>Misc</h3>
-                <ul>
-                    <li><a href="/docs/common/versions-cn">更新历史</a></li>
-                    <li><a href="/docs/common/contact-cn">联系</a></li>
-                </ul>
-            </menu>
-            <article class="aj-text chinese">
-                <h1 id="search-快速开始">快速开始</h1>
-<h2 id="search-安装-sqlman">安装 SqlMan</h2>
-<p>SqlMan 需要 Java 8 或更高版本。添加 SqlMan 和目标数据库对应的 JDBC 驱动：</p>
-<pre><code class="language-xml">&lt;dependency&gt;
+
+    </script>
+</head>
+<body>
+<nav>
+    <div>
+        <div class="links">
+            <a href="/">🏠 首页</a>
+            |
+            ⚙️ 源码：
+            <a target="_blank" href="https://github.com/lightweight-component/SqlMan">Github</a>/<a target="_blank"
+                                                                                                    href="https://gitcode.com/lightweight-component/SqlMan">Gitcode</a>
+
+            |
+            <button type="button" class="language-toggle" data-document-language-toggle data-document-language="zh"
+                    aria-label="切换至英文" title="切换至英文">EN
+            </button>
+            <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="切换颜色主题" title="切换颜色主题"></button>
+        </div>
+        <h1>
+            <img src="/asset/favicon-2x.png" style="vertical-align: middle;height: 45px;margin-bottom: 6px;"/> SqlMan
+        </h1>
+        <h3>轻量级 JDBC 助手——用户手册</h3>
+    </div>
+</nav>
+<div class="docs-layout">
+    <menu class="docs-navigation" aria-label="文档导航">
+        <div data-sqlman-search data-language="zh">
+            <noscript>启用 JavaScript 后可搜索文档。</noscript>
+        </div>
+
+        <ul>
+            <li class="selected">
+                <a href="/docs/cn">首页</a>
+            </li>
+            <li>
+                <a href="/docs/quick-start-cn">快速开始</a>
+            </li>
+            <li>
+                <a href="/docs/setup-cn">安装与配置</a>
+            </li>
+            <li>
+                <a href="/learn/">互动入门</a>
+            </li>
+        </ul>
+        <h3>数据库查询</h3>
+        <ul>
+            <li>
+                <a href="/docs/query/query-concept-cn">基础概念</a>
+            </li>
+            <li>
+                <a href="/docs/query/query-tutorial-cn">查询教程</a>
+            </li>
+            <li>
+                <a href="/docs/query/query-paging-cn">分页查询</a>
+            </li>
+        </ul>
+        <h3>写入数据</h3>
+        <ul>
+            <li>
+                <a href="/docs/write/Create-Update-Delete-cn">创建/修改/删除</a>
+            </li>
+            <li>
+                <a href="/docs/write/batch-cn">批量更新</a>
+            </li>
+        </ul>
+        <h3>其他用法</h3>
+        <ul>
+            <li>
+                <a href="/docs/other/sql-xml-cn">SQL 写在 XML 中</a>
+            </li>
+            <li>
+                <a href="/docs/other/entity-cn">“类” ORM</a>
+            </li>
+        </ul>
+        <h3>Misc</h3>
+        <ul>
+            <li><a href="/docs/common/versions-cn">更新历史</a></li>
+            <li><a href="/docs/common/contact-cn">联系</a></li>
+        </ul>
+    </menu>
+    <article class="aj-text chinese">
+        <h1 id="search-快速开始">快速开始</h1>
+        <h2 id="search-安装-sqlman">安装 SqlMan</h2>
+        <p>SqlMan 需要 Java 8 或更高版本。添加 SqlMan 和目标数据库对应的 JDBC 驱动：</p>
+        <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.ajaxjs&lt;/groupId&gt;
     &lt;artifactId&gt;sqlman&lt;/artifactId&gt;
     &lt;version&gt;2.1&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
-<h2 id="search-执行查询">执行查询</h2>
-<p><code>Action</code> 是查询和数据写入的入口。传入 JDBC <code>Connection</code>、SQL，然后把位置参数交给 <code>query(...)</code>：</p>
-<pre><code class="language-java">try (Connection conn = dataSource.getConnection()) {
+        <h2 id="search-执行查询">执行查询</h2>
+        <p><code>Action</code> 是查询和数据写入的入口。传入 JDBC <code>Connection</code>、SQL，然后把位置参数交给 <code>query(...)</code>：
+        </p>
+        <pre><code class="language-java">try (Connection conn = dataSource.getConnection()) {
     String sql = &quot;SELECT id, name FROM shop_address WHERE stat = ?&quot;;
 
     List&lt;Map&lt;String, Object&gt;&gt; rows =
@@ -124,9 +131,10 @@
     System.out.println(rows);
 }
 </code></pre>
-<p>传给 <code>query(...)</code>、<code>create(...)</code> 或 <code>update(...)</code> 的参数会通过 <code>PreparedStatement</code> 绑定到 <code>?</code> 占位符。</p>
-<p>如果使用不带 <code>Connection</code> 的构造方法，需要先为当前线程注册连接：</p>
-<pre><code class="language-java">JdbcConnection.setConnection(conn);
+        <p>传给 <code>query(...)</code>、<code>create(...)</code> 或 <code>update(...)</code> 的参数会通过 <code>PreparedStatement</code>
+            绑定到 <code>?</code> 占位符。</p>
+        <p>如果使用不带 <code>Connection</code> 的构造方法，需要先为当前线程注册连接：</p>
+        <pre><code class="language-java">JdbcConnection.setConnection(conn);
 try {
     Map&lt;String, Object&gt; row =
             new Action(&quot;SELECT * FROM shop_address WHERE id = ?&quot;)
@@ -136,17 +144,17 @@ try {
     JdbcConnection.closeDb();
 }
 </code></pre>
-<p>如果应用或连接池已经管理连接生命周期，建议显式传入 <code>Connection</code>。</p>
+        <p>如果应用或连接池已经管理连接生命周期，建议显式传入 <code>Connection</code>。</p>
 
-            </article>
+    </article>
 
-        </div>
-        <footer>
+</div>
+<footer>
     SqlMan, a part of <a href="https://framework.ajaxjs.com" target="_blank">AJ-Framework</a> open source. Mail:
     frank@ajaxjs.com, visit <a href="https://blog.csdn.net/zhangxin09" target="_blank">my blog(In Chinese)</a>.
-    <br />
-    <br />
-     Copyright © 2025 Frank Cheung. All rights reserved.
+    <br/>
+    <br/>
+    Copyright © 2025 Frank Cheung. All rights reserved.
     <script>
         var _hmt = _hmt || [];
         (function() {
@@ -155,7 +163,8 @@ try {
           var s = document.getElementsByTagName("script")[0];
           s.parentNode.insertBefore(hm, s);
         })();
+
     </script>
 </footer>
-    </body>
+</body>
 </html>

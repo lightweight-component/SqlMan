@@ -2,8 +2,8 @@ package com.ajaxjs.sqlman;
 
 import com.ajaxjs.sqlman.model.CreateResult;
 import com.ajaxjs.sqlman.model.UpdateResult;
-import com.ajaxjs.sqlman.sqltemplate.xml.SqlXmlMgr;
 import com.ajaxjs.sqlman.page.PageResult;
+import com.ajaxjs.sqlman.sqltemplate.xml.SqlXmlMgr;
 import com.ajaxjs.sqlman.testcase.Address;
 import org.junit.jupiter.api.Test;
 

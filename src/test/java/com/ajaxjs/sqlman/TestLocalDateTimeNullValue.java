@@ -66,9 +66,20 @@ class TestLocalDateTimeNullValue {
         private Long id;
         private LocalDateTime expires;
 
-        public Long getId() { return id; }
-        public void setId(Long id) { this.id = id; }
-        public LocalDateTime getExpires() { return expires; }
-        public void setExpires(LocalDateTime expires) { this.expires = expires; }
+        public Long getId() {
+            return id;
+        }
+
+        public void setId(Long id) {
+            this.id = id;
+        }
+
+        public LocalDateTime getExpires() {
+            return expires;
+        }
+
+        public void setExpires(LocalDateTime expires) {
+            this.expires = expires;
+        }
     }
 }
