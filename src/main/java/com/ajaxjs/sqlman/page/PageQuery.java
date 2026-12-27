@@ -2,8 +2,6 @@ package com.ajaxjs.sqlman.page;
 
 import com.ajaxjs.sqlman.Action;
 import com.ajaxjs.sqlman.Query;
-import jakarta.servlet.http.HttpServletRequest;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -141,7 +139,7 @@ public class PageQuery {
      * @param defaultValue 未提供参数时使用的默认值
      * @return 返回一个整数，如果参数存在且为整数，则返回对应的整数值；否则返回 null
      */
-    public static Integer getParameter(HttpServletRequest req, String[] maybe, int defaultValue) {
+    public static Integer getParameter(jakarta.servlet.http.HttpServletRequest req, String[] maybe, int defaultValue) {
         for (String m : maybe) {
             String parameter = req.getParameter(m);
 
@@ -158,7 +156,47 @@ public class PageQuery {
      * @param req The request object
      * @return true = using start/limit ; false = using pageNo/pageSize
      */
-    public static boolean autoDetectPageWay(HttpServletRequest req) {
+    public static boolean autoDetectPageWay(jakarta.servlet.http.HttpServletRequest req) {
+        Integer start = getParameter(req, START, 0);
+
+        if (start != null)
+            return true;
+        else {
+            int pageNo = getParameter(req, PAGE_NO, 0);
+
+            if (pageNo != 0)
+                return false;
+            else
+                throw new UnsupportedOperationException("can't detect what type is this pagination");
+        }
+    }
+
+    /**
+     * 根据 HttpServletRequest 和字符串数组返回一个整数。
+     *
+     * @param req          请求对象
+     * @param maybe        字符串数组，包含可能的参数名
+     * @param defaultValue 未提供参数时使用的默认值
+     * @return 返回一个整数，如果参数存在且为整数，则返回对应的整数值；否则返回 null
+     */
+    public static Integer getParameter(javax.servlet.http.HttpServletRequest req, String[] maybe, int defaultValue) {
+        for (String m : maybe) {
+            String parameter = req.getParameter(m);
+
+            if (parameter != null)
+                return Integer.parseInt(parameter);
+        }
+
+        return defaultValue;
+    }
+
+    /**
+     * Detect which type to page by request parameters.
+     *
+     * @param req The request object
+     * @return true = using start/limit ; false = using pageNo/pageSize
+     */
+    public static boolean autoDetectPageWay(javax.servlet.http.HttpServletRequest req) {
         Integer start = getParameter(req, START, 0);
 
         if (start != null)

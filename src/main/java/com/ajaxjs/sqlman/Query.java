@@ -6,7 +6,6 @@ import com.ajaxjs.sqlman.page.PageResult;
 import com.ajaxjs.sqlman.util.PrintRealSql;
 import com.ajaxjs.util.ConvertBasicValue;
 import com.ajaxjs.util.log.Trace;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 
@@ -209,7 +208,7 @@ public class Query extends BaseAction {
      * @param <T>     The result bean type.
      * @return The page result.
      */
-    public <T> PageResult<T> pageByStartLimit(HttpServletRequest req, Class<T> beanClz) {
+    public <T> PageResult<T> pageByStartLimit(jakarta.servlet.http.HttpServletRequest req, Class<T> beanClz) {
         int start = PageQuery.getParameter(req, PageQuery.START, 0);
         int limit = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
 
@@ -222,7 +221,32 @@ public class Query extends BaseAction {
      * @param req The request object.
      * @return The page result.
      */
-    public PageResult<Map<String, Object>> pageByStartLimit(HttpServletRequest req) {
+    public PageResult<Map<String, Object>> pageByStartLimit(jakarta.servlet.http.HttpServletRequest req) {
+        return pageByStartLimit(req, null);
+    }
+
+    /**
+     * Do the pagination by start/limit. The parameters are from the request automatically.
+     *
+     * @param req     The request object.
+     * @param beanClz The type of result object, null for Map.
+     * @param <T>     The result bean type.
+     * @return The page result.
+     */
+    public <T> PageResult<T> pageByStartLimit(javax.servlet.http.HttpServletRequest req, Class<T> beanClz) {
+        int start = PageQuery.getParameter(req, PageQuery.START, 0);
+        int limit = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
+
+        return pageByStartLimit(start, limit, beanClz);
+    }
+
+    /**
+     * Do the pagination by start/limit. The parameters are from the request automatically.
+     *
+     * @param req The request object.
+     * @return The page result.
+     */
+    public PageResult<Map<String, Object>> pageByStartLimit(javax.servlet.http.HttpServletRequest req) {
         return pageByStartLimit(req, null);
     }
 
@@ -258,7 +282,7 @@ public class Query extends BaseAction {
      * @param <T>     The result bean type.
      * @return The page result.
      */
-    public <T> PageResult<T> pageByPageNo(HttpServletRequest req, Class<T> beanClz) {
+    public <T> PageResult<T> pageByPageNo(jakarta.servlet.http.HttpServletRequest req, Class<T> beanClz) {
         int pageNo = PageQuery.getParameter(req, PageQuery.PAGE_NO, 1);
         int pageSize = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
 
@@ -271,7 +295,33 @@ public class Query extends BaseAction {
      * @param req The request object.
      * @return The page result.
      */
-    public PageResult<Map<String, Object>> pageByPageNo(HttpServletRequest req) {
+    public PageResult<Map<String, Object>> pageByPageNo(jakarta.servlet.http.HttpServletRequest req) {
+        return pageByPageNo(req, null);
+    }
+
+
+    /**
+     * Do the pagination by pageNo/pageSize. The parameters are from the request automatically.
+     *
+     * @param req     The request object.
+     * @param beanClz The type of result object, null for Map.
+     * @param <T>     The result bean type.
+     * @return The page result.
+     */
+    public <T> PageResult<T> pageByPageNo(javax.servlet.http.HttpServletRequest req, Class<T> beanClz) {
+        int pageNo = PageQuery.getParameter(req, PageQuery.PAGE_NO, 1);
+        int pageSize = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
+
+        return pageByPageNo(pageNo, pageSize, beanClz);
+    }
+
+    /**
+     * Do the pagination by pageNo/pageSize. The parameters are from the request automatically.
+     *
+     * @param req The request object.
+     * @return The page result.
+     */
+    public PageResult<Map<String, Object>> pageByPageNo(javax.servlet.http.HttpServletRequest req) {
         return pageByPageNo(req, null);
     }
 }
