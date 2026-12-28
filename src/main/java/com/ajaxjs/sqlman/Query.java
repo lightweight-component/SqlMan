@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 /**
  * Do query on the database.
@@ -201,53 +202,28 @@ public class Query extends BaseAction {
     }
 
     /**
-     * Do the pagination by start/limit. The parameters are from the request automatically.
+     * Do the pagination by start/limit. Reads parameters by name.
      *
-     * @param req     The request object.
+     * @param getter     Parameter lookup such as {@code request::getParameter}, returning null for missing names.
      * @param beanClz The type of result object, null for Map.
      * @param <T>     The result bean type.
      * @return The page result.
      */
-    public <T> PageResult<T> pageByStartLimit(jakarta.servlet.http.HttpServletRequest req, Class<T> beanClz) {
-        int start = PageQuery.getParameter(req, PageQuery.START, 0);
-        int limit = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
+    public <T> PageResult<T> pageByStartLimit(Function<String, String> getter, Class<T> beanClz) {
+        int start = PageQuery.getParameter(getter, PageQuery.START, 0);
+        int limit = PageQuery.getParameter(getter, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
 
         return pageByStartLimit(start, limit, beanClz);
     }
 
     /**
-     * Do the pagination by start/limit. The parameters are from the request automatically.
+     * Do the pagination by start/limit. Reads parameters by name.
      *
-     * @param req The request object.
+     * @param getter Parameter lookup such as {@code request::getParameter}, returning null for missing names.
      * @return The page result.
      */
-    public PageResult<Map<String, Object>> pageByStartLimit(jakarta.servlet.http.HttpServletRequest req) {
-        return pageByStartLimit(req, null);
-    }
-
-    /**
-     * Do the pagination by start/limit. The parameters are from the request automatically.
-     *
-     * @param req     The request object.
-     * @param beanClz The type of result object, null for Map.
-     * @param <T>     The result bean type.
-     * @return The page result.
-     */
-    public <T> PageResult<T> pageByStartLimit(javax.servlet.http.HttpServletRequest req, Class<T> beanClz) {
-        int start = PageQuery.getParameter(req, PageQuery.START, 0);
-        int limit = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
-
-        return pageByStartLimit(start, limit, beanClz);
-    }
-
-    /**
-     * Do the pagination by start/limit. The parameters are from the request automatically.
-     *
-     * @param req The request object.
-     * @return The page result.
-     */
-    public PageResult<Map<String, Object>> pageByStartLimit(javax.servlet.http.HttpServletRequest req) {
-        return pageByStartLimit(req, null);
+    public PageResult<Map<String, Object>> pageByStartLimit(Function<String, String> getter) {
+        return pageByStartLimit(getter, null);
     }
 
     /**
@@ -275,53 +251,27 @@ public class Query extends BaseAction {
     }
 
     /**
-     * Do the pagination by pageNo/pageSize. The parameters are from the request automatically.
+     * Do the pagination by pageNo/pageSize. Reads parameters by name.
      *
-     * @param req     The request object.
+     * @param getter     Parameter lookup such as {@code request::getParameter}, returning null for missing names.
      * @param beanClz The type of result object, null for Map.
      * @param <T>     The result bean type.
      * @return The page result.
      */
-    public <T> PageResult<T> pageByPageNo(jakarta.servlet.http.HttpServletRequest req, Class<T> beanClz) {
-        int pageNo = PageQuery.getParameter(req, PageQuery.PAGE_NO, 1);
-        int pageSize = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
+    public <T> PageResult<T> pageByPageNo(Function<String, String> getter, Class<T> beanClz) {
+        int pageNo = PageQuery.getParameter(getter, PageQuery.PAGE_NO, 1);
+        int pageSize = PageQuery.getParameter(getter, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
 
         return pageByPageNo(pageNo, pageSize, beanClz);
     }
 
     /**
-     * Do the pagination by pageNo/pageSize. The parameters are from the request automatically.
+     * Do the pagination by pageNo/pageSize. Reads parameters by name.
      *
-     * @param req The request object.
+     * @param getter Parameter lookup such as {@code request::getParameter}, returning null for missing names.
      * @return The page result.
      */
-    public PageResult<Map<String, Object>> pageByPageNo(jakarta.servlet.http.HttpServletRequest req) {
-        return pageByPageNo(req, null);
-    }
-
-
-    /**
-     * Do the pagination by pageNo/pageSize. The parameters are from the request automatically.
-     *
-     * @param req     The request object.
-     * @param beanClz The type of result object, null for Map.
-     * @param <T>     The result bean type.
-     * @return The page result.
-     */
-    public <T> PageResult<T> pageByPageNo(javax.servlet.http.HttpServletRequest req, Class<T> beanClz) {
-        int pageNo = PageQuery.getParameter(req, PageQuery.PAGE_NO, 1);
-        int pageSize = PageQuery.getParameter(req, PageQuery.PAGE_SIZE, PageQuery.DEFAULT_PAGE_SIZE);
-
-        return pageByPageNo(pageNo, pageSize, beanClz);
-    }
-
-    /**
-     * Do the pagination by pageNo/pageSize. The parameters are from the request automatically.
-     *
-     * @param req The request object.
-     * @return The page result.
-     */
-    public PageResult<Map<String, Object>> pageByPageNo(javax.servlet.http.HttpServletRequest req) {
-        return pageByPageNo(req, null);
+    public PageResult<Map<String, Object>> pageByPageNo(Function<String, String> getter) {
+        return pageByPageNo(getter, null);
     }
 }

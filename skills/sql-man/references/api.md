@@ -57,7 +57,7 @@ query.pageByPageNo(pageNo, pageSize);
 query.pageByPageNo(pageNo, pageSize, Bean.class);
 ```
 
-Servlet overloads read known request parameter aliases.
+For named pagination parameters, use `query.pageByPageNo(request::getParameter, Bean.class)` or `query.pageByStartLimit(params::get)`. The lookup returns null for missing names. No Servlet dependency is required.
 
 ## Batch operations
 

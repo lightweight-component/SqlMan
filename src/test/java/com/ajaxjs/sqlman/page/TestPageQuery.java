@@ -6,11 +6,57 @@ import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
 import java.sql.Statement;
+import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TestPageQuery {
+    @Test
+    void readsOffsetAndPageAliasesFromMethodReferences() throws Exception {
+        Map<String, String> params = new HashMap<>();
+        params.put("offset", "1");
+        params.put("limit", "1");
+        params.put("page", "2");
+
+        try (Connection conn = createDatabase()) {
+            Action action = new Action(conn, "SELECT id, name FROM page_items ORDER BY id");
+            PageResult<Map<String, Object>> rows = action.query().pageByStartLimit(params::get);
+            assertEquals(1, rows.getStart());
+            assertEquals(1, rows.getPageSize());
+            assertEquals("second", rows.getList().get(0).get("NAME"));
+
+            params.remove("offset");
+            PageResult<PageItem> beans = action.query().pageByPageNo(params::get, PageItem.class);
+            assertEquals(2, beans.getCurrentPage());
+            assertEquals("second", beans.getList().get(0).getName());
+        }
+    }
+
+    @Test
+    void defaultsToFirstPageAndRejectsInvalidValues() throws Exception {
+        try (Connection conn = createDatabase()) {
+            Action action = new Action(conn, "SELECT id, name FROM page_items ORDER BY id");
+            PageResult<Map<String, Object>> page = action.query().pageByPageNo(name -> null);
+            assertEquals(0, page.getStart());
+            assertEquals(12, page.getPageSize());
+            assertEquals(2, page.getList().size());
+            assertThrows(NumberFormatException.class, () -> action.query().pageByPageNo(name -> "bad"));
+            assertThrows(IllegalArgumentException.class, () ->
+                    action.query().pageByStartLimit(name -> "limit".equals(name) ? "501" : null, PageItem.class));
+        }
+    }
+
+    @Test
+    void distinguishesMissingOffsetFromExplicitZero() {
+        Map<String, String> params = new HashMap<>();
+        assertThrows(UnsupportedOperationException.class, () -> PageQuery.autoDetectPageWay(params::get));
+        params.put("pageNo", "2");
+        assertFalse(PageQuery.autoDetectPageWay(params::get));
+        params.put("start", "0");
+        assertTrue(PageQuery.autoDetectPageWay(params::get));
+    }
+
     @Test
     void returnsEmptyMapListWhenOffsetExceedsLastPage() throws Exception {
         try (Connection conn = createDatabase()) {

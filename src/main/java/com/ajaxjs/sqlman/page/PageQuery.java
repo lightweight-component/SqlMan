@@ -4,6 +4,7 @@ import com.ajaxjs.sqlman.Action;
 import com.ajaxjs.sqlman.Query;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * Pagination utilities.
@@ -132,83 +133,45 @@ public class PageQuery {
     public static final int DEFAULT_PAGE_SIZE = 12;
 
     /**
-     * 根据 HttpServletRequest 和字符串数组返回一个整数。
+     * Reads the first available integer parameter in alias order.
      *
-     * @param req          请求对象
-     * @param maybe        字符串数组，包含可能的参数名
-     * @param defaultValue 未提供参数时使用的默认值
-     * @return 返回一个整数，如果参数存在且为整数，则返回对应的整数值；否则返回 null
+     * @param getter parameter lookup returning null for missing names
+     * @param maybe accepted names in priority order
+     * @param defaultValue fallback when all names are absent
+     * @return the parsed value or the fallback
+     * @throws NumberFormatException if the first available value is not an integer
      */
-    public static Integer getParameter(jakarta.servlet.http.HttpServletRequest req, String[] maybe, int defaultValue) {
-        for (String m : maybe) {
-            String parameter = req.getParameter(m);
+    public static Integer getParameter(Function<String, String> getter, String[] maybe, int defaultValue) {
+        Integer value = findParameter(getter, maybe);
+        return value == null ? defaultValue : value;
+    }
 
-            if (parameter != null)
-                return Integer.parseInt(parameter);
+    private static Integer findParameter(Function<String, String> getter, String[] names) {
+        for (String name : names) {
+            String value = getter.apply(name);
+
+            if (value != null)
+                return Integer.parseInt(value);
         }
 
-        return defaultValue;
+        return null;
     }
 
     /**
-     * Detect which type to page by request parameters.
+     * Detects the pagination mode, giving an explicit offset priority over a page number.
      *
-     * @param req The request object
-     * @return true = using start/limit ; false = using pageNo/pageSize
+     * @param getter parameter lookup such as {@code request::getParameter}
+     * @return true for start/limit, false for page number/page size
+     * @throws UnsupportedOperationException if neither mode can be detected
      */
-    public static boolean autoDetectPageWay(jakarta.servlet.http.HttpServletRequest req) {
-        Integer start = getParameter(req, START, 0);
-
-        if (start != null)
+    public static boolean autoDetectPageWay(Function<String, String> getter) {
+        if (findParameter(getter, START) != null)
             return true;
-        else {
-            int pageNo = getParameter(req, PAGE_NO, 0);
 
-            if (pageNo != 0)
-                return false;
-            else
-                throw new UnsupportedOperationException("can't detect what type is this pagination");
-        }
-    }
+        if (getParameter(getter, PAGE_NO, 0) != 0)
+            return false;
 
-    /**
-     * 根据 HttpServletRequest 和字符串数组返回一个整数。
-     *
-     * @param req          请求对象
-     * @param maybe        字符串数组，包含可能的参数名
-     * @param defaultValue 未提供参数时使用的默认值
-     * @return 返回一个整数，如果参数存在且为整数，则返回对应的整数值；否则返回 null
-     */
-    public static Integer getParameter(javax.servlet.http.HttpServletRequest req, String[] maybe, int defaultValue) {
-        for (String m : maybe) {
-            String parameter = req.getParameter(m);
-
-            if (parameter != null)
-                return Integer.parseInt(parameter);
-        }
-
-        return defaultValue;
-    }
-
-    /**
-     * Detect which type to page by request parameters.
-     *
-     * @param req The request object
-     * @return true = using start/limit ; false = using pageNo/pageSize
-     */
-    public static boolean autoDetectPageWay(javax.servlet.http.HttpServletRequest req) {
-        Integer start = getParameter(req, START, 0);
-
-        if (start != null)
-            return true;
-        else {
-            int pageNo = getParameter(req, PAGE_NO, 0);
-
-            if (pageNo != 0)
-                return false;
-            else
-                throw new UnsupportedOperationException("can't detect what type is this pagination");
-        }
+        throw new UnsupportedOperationException("Cannot determine pagination mode");
     }
 
     private static void validateStartLimit(Integer start, Integer limit) {
