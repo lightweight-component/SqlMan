@@ -1,0 +1,420 @@
+
+
+
+
+
+
+<!doctype html>
+<html lang="en" data-site="sqlman" data-root="../" data-page="en/other/to_fix">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SqlMan 待修复问题 · SqlMan</title>
+  <meta name="description" content="A straightforward, lightweight SQL Data Access Library for Java">
+  <meta name="keywords" content="SqlMan, java sql, java jdbc, java orm, jdbc tools, jdbc helper">
+  <link rel="icon" href="../../assets/favicon.ico">
+  
+  <script src="../../site.js"></script>
+  <script defer src="../../navigation.js"></script>
+  <script defer src="../../search.js"></script>
+  <script src="../../highlight.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+  <style>
+    
+    @font-face {
+      font-family: DaxOT;
+      src: url("../../fonts/daxot/DaxWeb.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+      unicode-range: U+0020-007E, U+00A0-024F, U+1E00-1EFF;
+    }
+    
+    @font-face {
+      font-family: DaxOT;
+      src: url("../../fonts/daxot/DaxWeb-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+      unicode-range: U+0020-007E, U+00A0-024F, U+1E00-1EFF;
+    }
+    
+    .article{font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif;color:#334155;overflow-wrap:anywhere}
+.article h1,.article h2,.article h3{line-height:1.4;color:#162338;margin:1.5em 0 .65em}
+.article h1{font-size:1.95em;margin-top:.5em}
+.article h2{font-size:1.32em}
+.article a{color:#12695e}
+.article img{max-width:100%}
+.article blockquote{margin:1.4em 0;background:#eff8f5;border-left:3px solid #289983;padding:1px 18px}
+.article pre{background:#f6f8fa;color:#24292f;padding:18px;overflow:auto;border-radius:8px}
+[data-theme=dark] .article pre{background:#0d1117;color:#e6edf3}
+.article pre code.hljs{padding:0;background:transparent;overflow:visible}
+.article code{font:14px/1.65 Consolas,monospace}
+.article :not(pre)>code{background:#eef2f6;padding:3px 5px;border-radius:4px}
+.article table{border-collapse:collapse;display:block;overflow:auto}
+.article th,.article td{border:1px solid #dbe1e8;padding:8px 14px;text-align:left}
+.article th{background:#f6f8fb}
+
+*{box-sizing:border-box}
+:root{--ink:#172c40;--muted:#546b80;--accent:#1d63c5;--line:#dce5eb;--tint:#e5efff}
+html{scrollbar-width:thin;scrollbar-color:#9aaabd transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:999px;background:#9aaabd padding-box}
+::-webkit-scrollbar-thumb:hover{background:#6f849c padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+body{margin:0;color:var(--ink);font:15px/1.65 DaxOT,system-ui,"Microsoft YaHei",sans-serif}
+.article{font-family:inherit}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--accent)}
+.wrap{max-width:1360px;margin:auto;padding:0 4vw;display:flex}
+.mast{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:1}
+.mast .wrap{align-items:center;gap:5vw;height:68px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:720;letter-spacing:-.6px}
+.brand b{background:var(--ink);color:#fff;border-radius:9px;padding:3px 8px;font-size:18px}
+.mast nav{display:flex;overflow:auto;gap:26px;color:var(--muted);font-size:14px}
+.mast nav a{padding:20px 0 17px;border-bottom:3px solid transparent}
+.mast [aria-current]{color:var(--accent);border-color:currentColor}
+#theme-toggle{flex:none;margin-left:auto;display:grid;place-items:center;width:36px;height:36px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:50%;cursor:pointer}
+#theme-toggle:hover{background:var(--tint);color:var(--accent)}
+#theme-toggle svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
+:root:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
+:root[data-theme=dark]{color-scheme:dark;scrollbar-color:#586b82 transparent;--ink:#e3edf7;--muted:#afc0d2;--accent:#86baff;--line:#303d4c;--tint:#193655}
+[data-theme=dark] :is(body,.mast){background:#111923}
+[data-theme=dark] .brand b{background:#2f526a}
+[data-theme=dark] .overview{background:linear-gradient(120deg,#162f51,#1b2a40)}
+[data-theme=dark] :is(.article,.article h1,.article h2,.article h3){color:var(--ink)}
+[data-theme=dark] .article a{color:var(--accent)}
+[data-theme=dark] :is(.article th,.article td){border-color:var(--line)}
+[data-theme=dark] :is(.article th,.article :not(pre)>code,.entries a:hover,.catalog li>a:hover){background:#213042}
+[data-theme=dark] ::-webkit-scrollbar-thumb{background:#586b82 padding-box}
+[data-theme=dark] ::-webkit-scrollbar-thumb:hover{background:#8297b0 padding-box}
+[data-theme=dark] .article blockquote{background:var(--tint);border-color:var(--accent)}
+aside{width:260px;flex:none;position:sticky;top:69px;height:calc(100dvh - 69px);overflow:auto;border-right:1px solid var(--line);padding:34px 20px 32px 0;font-size:14px}
+summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+summary::marker{color:#7b94a8}
+.catalog>summary{margin:0 0 16px 8px}
+.catalog ul{list-style:none;margin:0;padding:0}
+.catalog ul ul{margin:3px 0 4px 13px;padding-left:9px;border-left:1px solid var(--line)}
+.catalog li>a,.catalog li summary{display:block;padding:7px 10px;border-radius:6px;overflow-wrap:anywhere}
+.catalog li summary{display:list-item;list-style-position:inside}
+.catalog li>a{color:var(--muted)}
+.catalog li>a:hover{background:#f3f7fa}
+.catalog a[aria-current]{background:var(--tint);color:var(--accent);font-weight:650}
+main{min-width:0;width:100%;max-width:950px;padding:36px 0 72px clamp(30px,5vw,84px)}
+main[tabindex="-1"]:focus{outline:none}
+main [id]{scroll-margin-top:88px}
+.crumbs,small,.overview p{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.article a{text-decoration:underline;text-underline-offset:3px}
+.article h2{border-bottom:1px solid var(--line);padding-bottom:.45em}
+.pager,.entries a{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.pager{margin-top:50px;border-top:1px solid var(--line);padding-top:24px}
+.pager .next{margin-left:auto;text-align:right}
+small{display:block;font-weight:400;margin:3px 0}
+.overview{padding:28px 32px;background:linear-gradient(120deg,#eaf3ff,#f1f5fa);border-radius:12px}
+.overview h1{margin:8px 0;font-size:32px}
+.overview p{margin:0}
+.overview .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.09em}
+.entries{list-style:none;margin:18px 0;padding:0}
+.entries a{padding:16px;border-bottom:1px solid var(--line);font-size:17px}
+.entries a:hover{background:#f6fafb}
+#menu-toggle,#mobile-menu:not([open]){display:none}
+@media(max-width:800px){
+  .mast .wrap{height:60px;gap:12px}
+  .mast nav,.drawer-ready aside{display:none}
+  .drawer-ready #menu-toggle,#mobile-menu button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;color:inherit;background:transparent;cursor:pointer}
+  #menu-toggle{margin-left:-9px}
+  #menu-toggle svg,#mobile-menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.8}
+  #mobile-menu{box-sizing:border-box;margin:0;padding:0 16px 32px;width:min(86vw,340px);height:100vh;height:100dvh;max-height:none;max-width:none;border:none;color:var(--ink);background:#fff;overscroll-behavior:contain}
+  [data-theme=dark] #mobile-menu{background:#111923}
+  #mobile-menu::backdrop{background:rgb(8 18 32 / 48%)}
+  html:has(#mobile-menu[open]){overflow:hidden}
+  .drawer-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;height:60px;margin-bottom:12px;border-bottom:1px solid var(--line);background:inherit;color:var(--accent);font-weight:600}
+  .drawer-head a,#mobile-menu .catalog a,#mobile-menu summary{padding:10px;min-height:44px;display:block}
+  #mobile-menu summary{display:list-item;list-style-position:inside}
+  #mobile-menu .catalog{font-size:15px}
+  .columns{display:block}
+  aside{position:static;width:100%;height:auto;max-height:34dvh;border-right:none;border-bottom:1px solid var(--line);padding:12px 0}
+  .catalog>summary{margin:0}
+  main{padding:22px 0 50px}
+  .overview{padding:20px}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+  #mobile-menu[open]{animation:drawer-in .2s ease-out}
+}
+@keyframes drawer-in{from{transform:translateX(-100%)}}
+
+.languages{margin-left:auto;position:relative;flex:none;font-size:14px}
+.languages + #theme-toggle{margin-left:0}
+.mast .wrap:has(.languages){gap:clamp(12px,2vw,28px)}
+.languages summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;min-width:36px}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none}
+.languages div{position:absolute;top:100%;right:0;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px #0002;padding:5px;border-radius:10px}
+[data-theme=dark] .languages div{background:#172331}
+.languages a{display:block;padding:9px 16px;border-radius:6px}
+.languages a:hover,.languages a[aria-current],.translation-note{background:var(--tint);color:var(--accent)}
+.translation-note{padding:12px 16px;border-radius:8px}
+@media(max-width:800px){.languages span{display:none}}
+
+.brand img{max-width:100px;max-height:39px;object-fit:contain}
+.brand small{display:block;font-size:12px;letter-spacing:0;margin:0;line-height:1.2}
+.site-description{margin-left:0;max-width:min(34vw,460px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mobile-menu nav[data-custom]{display:flex;gap:14px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);color:var(--accent)}
+.brand,.brand span,.manual-mark{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:800px){.brand small,.site-description{display:none}.brand img{max-width:56px}.brand{font-size:18px}}
+
+.doc-search{margin:0 0 20px;font-size:14px}
+.doc-search label{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);cursor:text}
+.doc-search label:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--tint)}
+.doc-search svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.doc-search input{border:none;outline:none;min-width:0;flex:1;background:transparent;color:var(--ink);font:inherit}
+.doc-search kbd{font:12px system-ui;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.doc-search input:focus+kbd,.doc-search input:not(:placeholder-shown)+kbd,.doc-search.active+.catalog{display:none}
+.doc-search ol{margin:0;padding:0;list-style:none}
+.doc-search [role=status]:not(:empty){margin:12px 0;color:var(--muted)}
+.doc-search a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.doc-search a:hover,.doc-search a:focus{background:var(--tint)}
+.doc-search small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
+.doc-search mark{background:#ffdf87;color:#322606;border-radius:2px}
+.article [id]{scroll-margin-top:88px}
+@media(max-width:800px){.doc-search{margin:14px 0}.doc-search kbd{display:none}.doc-search input{font-size:16px}}
+
+
+    :root { --accent: #1d63c5 }
+    
+  </style>
+</head>
+<body id="top">
+  
+  <header class="mast">
+    <div class="wrap">
+      <button id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
+      
+      <a class="brand" href="../index.html">
+        <img src="../../assets/logo.png" alt="" style="margin-right:10px" />
+        <span>SqlMan</span>
+      </a>
+      
+      <small class="site-description">A straightforward, lightweight SQL Data Access Library for Java</small>
+      
+      <details class="languages">
+        <summary aria-label="Change language" title="Change language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span>en</span>
+        </summary>
+        <div>
+          
+          <a lang="zh-CN" hreflang="zh-CN" href="../../other/to_fix.html">简体中文</a>
+          
+          <a lang="en" hreflang="en" href="../../en/other/to_fix.html" aria-current="true">English</a>
+          
+        </div>
+      </details>
+      
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode" data-dark="Switch to dark mode" data-light="Switch to light mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
+  
+  <dialog id="mobile-menu" aria-label="Document navigation">
+    <div class="drawer-head">
+      <a href="../index.html">Home</a>
+      <button type="button" autofocus aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+  </dialog>
+  <div class="wrap columns">
+    <aside>
+      <div class="search-panel"><div class="doc-search" role="search" data-index="../../search/en.js"
+     data-root="../" data-loading="Loading…" data-empty="No results" data-error="Search unavailable. Try again.">
+  <label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" autocomplete="off" maxlength="200" placeholder="Search docs" aria-label="Search docs" aria-keyshortcuts="Control+k Meta+k">
+    <kbd>Ctrl K</kbd>
+  </label>
+  <div role="status"></div>
+  <ol></ol>
+</div>
+
+      <details class="catalog" data-folder="/" open>
+        <summary>Documentation</summary>
+        <nav aria-label="Document tree">
+<ul>
+  
+  <li>
+    
+    <a href="../overview.html">SqlMan Documentation</a>
+    
+  </li>
+  
+  <li>
+    
+    <a href="../quick-start.html">Quick Start</a>
+    
+  </li>
+  
+  <li>
+    
+    <a href="../setup.html">Setup SqlMan</a>
+    
+  </li>
+  
+  <li>
+    
+    <details open data-folder="sqlman/query">
+      <summary>Querying the Database</summary>
+      
+<ul>
+  
+  <li>
+    
+    <a href="../query/query-concept.html">Query Concepts</a>
+    
+  </li>
+  
+  <li>
+    
+    <a href="../query/query-tutorial.html">Query Tutorial</a>
+    
+  </li>
+  
+  <li>
+    
+    <a href="../query/query-paging.html">Pagination</a>
+    
+  </li>
+  
+</ul>
+
+    </details>
+    
+  </li>
+  
+  <li>
+    
+    <details open data-folder="sqlman/write">
+      <summary>Writing Data</summary>
+      
+<ul>
+  
+  <li>
+    
+    <a href="../write/entity.html">Entity-based Writes</a>
+    
+  </li>
+  
+  <li>
+    
+    <a href="../write/Create-Update-Delete.html">Create, Update, and Delete</a>
+    
+  </li>
+  
+  <li>
+    
+    <a href="../write/batch.html">Batch Operations</a>
+    
+  </li>
+  
+</ul>
+
+    </details>
+    
+  </li>
+  
+  <li>
+    
+    <details open data-folder="sqlman/other">
+      <summary>Other Usage</summary>
+      
+<ul>
+  
+  <li>
+    
+    <a href="../other/sql-xml.html">XML SQL</a>
+    
+  </li>
+  
+</ul>
+
+    </details>
+    
+  </li>
+  
+  <li>
+    
+    <details open data-folder="sqlman/common">
+      <summary>Miscellaneous</summary>
+      
+<ul>
+  
+  <li>
+    
+    <a href="../common/versions.html">Release History</a>
+    
+  </li>
+  
+  <li>
+    
+    <a href="../common/contact.html">Contact Us</a>
+    
+  </li>
+  
+</ul>
+
+    </details>
+    
+  </li>
+  
+</ul>
+</nav>
+      </details>
+      </div>
+    </aside>
+    <main tabindex="-1">
+      
+      
+      <div class="crumbs"><a href="../index.html">Home</a> / Other Usage</div>
+      <p class="translation-note">No English translation yet. The original Simplified Chinese text follows.</p>
+      <article class="article" lang="zh-CN">
+        
+        <h1>SqlMan 待修复问题</h1>
+<p>更新时间：2026-08-30</p>
+<h2>P1：新增回归测试发现的源码问题</h2>
+<h3>1. SQL 注入分析器放过子查询和 UNION</h3>
+<p>位置：</p>
+<ul>
+<li><code>src/main/java/com/ajaxjs/sqlman/util/sqlinjectionanalyzer/SqlInjectionAnalyzer.java:76</code></li>
+<li><code>src/main/java/com/ajaxjs/sqlman/util/sqlinjectionanalyzer/SqlInjectionAnalyzer.java:87</code></li>
+</ul>
+<p>失败用例：</p>
+<pre><code class="language-sql">select * from dc_device where id in (select id from other)
+select * from dc_device UNION select name from other
+</code></pre>
+<p><code>visit(SubSelect)</code> 的检测逻辑被完全注释，UNION/SetOperationList 也没有相应限制。</p>
+<p>建议方案：</p>
+<ol>
+<li>先确定安全策略：是否一律禁止子查询和 UNION，还是只允许受控结构。</li>
+<li>若保持现有测试契约，应在 AST visitor 中显式拒绝顶层 UNION 和 WHERE 子查询。</li>
+<li>不要在 <code>check()</code> 中调用 <code>printStackTrace()</code>；正常的拒绝结果不应污染测试和应用日志。</li>
+<li>当前 Javadoc 写“true 表示攻击”，但实现和测试实际是 <code>true=允许、false=拒绝</code>
+。为兼容现有调用，建议保留返回语义并修正文档；如需反转语义，应新增命名明确的方法，避免直接破坏 API。</li>
+</ol>
+
+      </article>
+      <nav class="pager" aria-label="Page navigation">
+        
+        
+      </nav>
+      
+      
+    </main>
+  </div>
+  
+  
+</body>
+</html>
+

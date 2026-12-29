@@ -17,9 +17,11 @@
       trigger.addEventListener('click', () => {
         menu.append(catalog)
         menu.showModal()
+        menu.dispatchEvent(new Event('catalog-open'))
         trigger.setAttribute('aria-expanded','true')
       })
       menu.addEventListener('close', () => {
+        menu.dispatchEvent(new Event('catalog-close'))
         sidebar.append(catalog)
         trigger.setAttribute('aria-expanded','false')
       })
